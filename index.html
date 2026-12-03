@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#090E0C" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="LUMA Test" />
+    <meta name="description" content="Card, percorsi e quiz per imparare qualcosa di nuovo ogni giorno." />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>LUMA Test</title>
+    <style>
+      html, body, #root { width: 100%; height: 100%; margin: 0; background: #090E0C; }
+      body { overflow: hidden; overscroll-behavior: none; }
+      #root { display: flex; height: 100dvh; }
+      * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #82745d transparent; }
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-thumb { background: #82745d; border-radius: 6px; }
+      ::-webkit-scrollbar-thumb:hover { background: #aa9471; }
+      :focus-visible { outline: 3px solid #f0b94c; outline-offset: 3px; }
+      button, [role="button"], [role="tab"], a { cursor: pointer; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      }
+    </style>
+  <link rel="icon" href="/luma-web-test/favicon.ico"/></head>
+  <body>
+    <noscript>Abilita JavaScript per aprire LUMA.</noscript>
+    <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function (error) {
+            console.warn('LUMA offline cache unavailable', error);
+          });
+        });
+      }
+    </script>
+  <script src="/luma-web-test/_expo/static/js/web/index-8435dd8bd94f72b15a8143bc99b83765.js" defer></script>
+</body>
+</html>
