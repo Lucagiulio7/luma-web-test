@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#090E0C" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="LUMA Test" />
     <meta name="description" content="Card, percorsi e quiz per imparare qualcosa di nuovo ogni giorno." />
     <link rel="manifest" href="./manifest.json" />
@@ -15,7 +14,9 @@
     <style>
       html, body, #root { width: 100%; height: 100%; margin: 0; background: #090E0C; }
       body { overflow: hidden; overscroll-behavior: none; }
-      #root { display: flex; height: 100dvh; }
+      /* Fill the containing viewport, without Safari's standalone dvh undercount.
+         AppHeader and BottomNav own the safe-area insets; don't add them here. */
+      #root { position: fixed; inset: 0; display: flex; height: auto; min-height: 0; overflow: hidden; }
       * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #82745d transparent; }
       ::-webkit-scrollbar { width: 6px; height: 6px; }
       ::-webkit-scrollbar-thumb { background: #82745d; border-radius: 6px; }
