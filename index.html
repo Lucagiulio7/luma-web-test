@@ -12,7 +12,7 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>LUMA Test</title>
     <style>
-      html, body, #root { width: 100%; height: 100%; margin: 0; background: #090E0C; }
+      html, body, #root { width: 100%; height: 100%; margin: 0; background: var(--luma-page-background, #090E0C); }
       body { overflow: hidden; overscroll-behavior: none; }
       /* Fill the containing viewport, without Safari's standalone dvh undercount.
          AppHeader and BottomNav own the safe-area insets; don't add them here. */
@@ -22,7 +22,8 @@
       ::-webkit-scrollbar-thumb { background: #82745d; border-radius: 6px; }
       ::-webkit-scrollbar-thumb:hover { background: #aa9471; }
       :focus-visible { outline: 3px solid #f0b94c; outline-offset: 3px; }
-      button, [role="button"], [role="tab"], a { cursor: pointer; }
+      button, [role="button"], [role="tab"], a { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      [aria-disabled="true"], button:disabled { cursor: default; }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
       }
@@ -40,6 +41,6 @@
         });
       }
     </script>
-  <script src="/luma-web-test/_expo/static/js/web/index-77700b653020e79d0edcb1c4239f3b06.js" defer></script>
+  <script src="/luma-web-test/_expo/static/js/web/index-3b58e1de34f82a7e17c6599cf573f540.js" defer></script>
 </body>
 </html>
