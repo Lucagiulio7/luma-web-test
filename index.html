@@ -24,6 +24,8 @@
       :focus-visible { outline: 3px solid #f0b94c; outline-offset: 3px; }
       button, [role="button"], [role="tab"], a { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
       [aria-disabled="true"], button:disabled { cursor: default; }
+      [data-testid="vertical-card-pager"] { scroll-snap-type: y mandatory; overscroll-behavior-y: contain; }
+      [data-testid="paged-card-slot"] { scroll-snap-align: start; scroll-snap-stop: always; }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
       }
@@ -41,6 +43,6 @@
         });
       }
     </script>
-  <script src="/luma-web-test/_expo/static/js/web/index-316190482e803ecbfd3db6f9f4706a9c.js" defer></script>
+  <script src="/luma-web-test/_expo/static/js/web/index-acd6749bf1de5e07f74ca442810885e7.js" defer></script>
 </body>
 </html>
